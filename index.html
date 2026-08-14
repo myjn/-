@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>杨毅 · Yi Yang｜个人网站</title>
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #0f3460;
+            --highlight: #e94560;
+            --text: #333;
+            --text-light: #666;
+            --bg: #fafafa;
+            --card-bg: #fff;
+            --border: #e8e8e8;
+            --nav-bg: rgba(255, 255, 255, 0.95);
+            --hero-bg: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
+        }
+
+        [data-theme="light"] {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #0f3460;
+            --highlight: #e94560;
+            --text: #333;
+            --text-light: #666;
+            --bg: #fafafa;
+            --card-bg: #fff;
+            --border: #e8e8e8;
+            --nav-bg: rgba(255, 255, 255, 0.95);
+            --hero-bg: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
+        }
+
+        [data-theme="dark"] {
+            --primary: #0d0d1a;
+            --secondary: #0a0a14;
+            --accent: #080818;
+            --highlight: #ff5773;
+            --text: #e0e0e0;
+            --text-light: #a0a0a0;
+            --bg: #0a0a12;
+            --card-bg: #151520;
+            --border: #2a2a3a;
+            --nav-bg: rgba(10, 10, 18, 0.95);
+            --hero-bg: linear-gradient(135deg, #0d0d1a 0%, #0a0a14 50%, #080818 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--nav-bg);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+            transition: background 0.3s, border-color 0.3s;
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--highlight);
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            border: 1px solid var(--border);
+            padding: 8px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            color: var(--text);
+            transition: all 0.3s;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--highlight);
+            color: var(--highlight);
+        }
+
+        .theme-icon {
+            font-size: 16px;
+        }
+
+        /* Language Toggle */
+        .lang-toggle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent;
+            border: 1px solid var(--border);
+            padding: 8px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text);
+            transition: all 0.3s;
+        }
+
+        .lang-toggle:hover {
+            border-color: var(--highlight);
+            color: var(--highlight);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 40px 80px;
+            background: var(--hero-bg);
+            position: relative;
+            overflow: hidden;
+            transition: background 0.3s;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .hero-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            color: white;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(233, 69, 96, 0.2);
+            border: 1px solid rgba(233, 69, 96, 0.3);
+            padding: 8px 16px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 24px;
+            color: #ff6b8a;
+        }
+
+        .hero-tag::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: #ff6b8a;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .hero-title {
+            font-size: 56px;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+        }
+
+        .hero-subtitle {
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 32px;
+            max-width: 480px;
+        }
+
+        .hero-desc {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.8;
+            margin-bottom: 40px;
+            max-width: 520px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: var(--highlight);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #d63d56;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 40px;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .hero-card-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .hero-avatar {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--highlight), #ff8a9b);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+        }
+
+        .hero-card-title {
+            color: white;
+        }
+
+        .hero-card-title h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .hero-card-title p {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 28px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Section Common */
+        .section {
+            padding: 100px 40px;
+        }
+
+        .section-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            margin-bottom: 60px;
+        }
+
+        .section-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--highlight);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 40px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 16px;
+            letter-spacing: -0.5px;
+        }
+
+        .section-desc {
+            font-size: 18px;
+            color: var(--text-light);
+            max-width: 600px;
+        }
+
+        /* Experience Section */
+        .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .exp-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            transition: all 0.3s;
+        }
+
+        .exp-card:hover {
+            border-color: var(--highlight);
+            box-shadow: 0 10px 40px rgba(233, 69, 96, 0.1);
+            transform: translateY(-4px);
+        }
+
+        .exp-card-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #f8f9ff, #fff5f8);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .exp-card h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .exp-card p {
+            font-size: 15px;
+            color: var(--text-light);
+            line-height: 1.7;
+        }
+
+        .exp-meta {
+            display: flex;
+            gap: 16px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .exp-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: var(--text-light);
+        }
+
+        /* Skills Section */
+        .skills-section {
+            background: var(--primary);
+        }
+
+        .skills-section .section-title,
+        .skills-section .section-desc {
+            color: white;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .skill-item {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .skill-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--highlight);
+        }
+
+        .skill-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+
+        .skill-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 4px;
+        }
+
+        .skill-level {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Project Section */
+        .project-showcase {
+            background: linear-gradient(135deg, #f8f9ff 0%, #fff5f8 100%);
+            border-radius: 24px;
+            padding: 60px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .project-info h3 {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--highlight);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+
+        .project-info h2 {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .project-info p {
+            font-size: 16px;
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 32px;
+        }
+
+        .project-features {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 15px;
+            color: var(--text);
+        }
+
+        .feature-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--highlight);
+            border-radius: 50%;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 16px;
+        }
+
+        .project-visual {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .qr-container {
+            background: white;
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .qr-code {
+            width: 200px;
+            height: 200px;
+        }
+
+        .qr-code svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .url-display {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            padding: 16px 24px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .url-icon {
+            width: 20px;
+            height: 20px;
+            color: var(--highlight);
+        }
+
+        .url-text {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--primary);
+        }
+
+        /* Timeline Section */
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 40px;
+        }
+
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: -36px;
+            top: 4px;
+            width: 18px;
+            height: 18px;
+            background: var(--highlight);
+            border-radius: 50%;
+            border: 4px solid var(--bg);
+        }
+
+        .timeline-content {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px;
+        }
+
+        .timeline-date {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--highlight);
+            margin-bottom: 8px;
+        }
+
+        .timeline-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .timeline-company {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-bottom: 12px;
+        }
+
+        .timeline-desc {
+            font-size: 15px;
+            color: var(--text);
+            line-height: 1.7;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--primary);
+            text-align: center;
+        }
+
+        .contact-section .section-title {
+            color: white;
+        }
+
+        .contact-section .section-desc {
+            color: rgba(255, 255, 255, 0.6);
+            margin: 0 auto 40px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 24px 32px;
+            border-radius: 16px;
+            transition: all 0.3s;
+        }
+
+        .contact-item:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .contact-icon {
+            font-size: 28px;
+            line-height: 1;
+        }
+
+        .contact-detail {
+            text-align: left;
+        }
+
+        .contact-label {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .contact-value {
+            font-size: 18px;
+            font-weight: 600;
+            color: white;
+            line-height: 1.5;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 40px;
+            text-align: center;
+            border-top: 1px solid var(--border);
+        }
+
+        .footer p {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+
+            .hero-title {
+                font-size: 40px;
+            }
+
+            .experience-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .project-showcase {
+                grid-template-columns: 1fr;
+                padding: 40px;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 100px 24px 60px;
+            }
+
+            .section {
+                padding: 60px 24px;
+            }
+
+            .hero-title {
+                font-size: 32px;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .project-showcase {
+                padding: 28px;
+            }
+
+            .qr-code {
+                width: 160px;
+                height: 160px;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .contact-item {
+                width: 100%;
+                padding: 20px 24px;
+            }
+
+            .contact-value {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="nav-inner">
+            <a href="#" class="logo">杨毅 · Yi Yang｜个人网站</a>
+            <ul class="nav-links">
+                <li><a href="#about" data-i18n="nav_about">简介</a></li>
+                <li><a href="#experience" data-i18n="nav_experience">经历</a></li>
+                <li><a href="#skills" data-i18n="nav_skills">技能</a></li>
+                <li><a href="#project" data-i18n="nav_project">项目</a></li>
+                <li><a href="#contact" data-i18n="nav_contact">联系</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" title="切换主题">
+                    <span class="theme-icon" id="themeIcon">◐</span>
+                    <span id="themeText">白</span>
+                </button>
+                <button class="lang-toggle" id="langToggle" title="切换语言">
+                    <span>EN</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="about">
+        <div class="hero-inner">
+            <div class="hero-content">
+                <div class="hero-tag" data-i18n="hero_tag">地铁监测 · 数据分析 · 系统开发</div>
+                <h1 class="hero-title" data-i18n="hero_title">地铁监测与<br>数据分析专家</h1>
+                <p class="hero-subtitle" data-i18n="hero_subtitle">三年杭州地铁一线经验，独立完成全市地铁监测项目，自主开发沉降与收敛自动计算系统。</p>
+                <p class="hero-desc" data-i18n="hero_desc">从基层岗位到项目管理，从数据采集到系统开发，我深入理解地铁运营的每一个环节。用数据说话，用技术解决问题，是我一贯的工作方式。</p>
+                <div class="hero-buttons">
+                    <a href="#project" class="btn btn-primary" data-i18n="btn_view_project">查看项目 ↓</a>
+                    <a href="#contact" class="btn btn-secondary" data-i18n="btn_contact">联系我</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-card">
+                    <div class="hero-card-header">
+                        <div class="hero-avatar">🚇</div>
+                        <div class="hero-card-title">
+                            <h3>杨毅 · Yi Yang</h3>
+                            <p data-i18n="hero_tag">地铁监测与数据分析</p>
+                        </div>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <div class="stat-value">3+</div>
+                            <div class="stat-label" data-i18n="stat_years">年经验</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" data-i18n="stat_coverage">全市</div>
+                            <div class="stat-label" data-i18n="stat_coverage">覆盖范围</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value">1</div>
+                            <div class="stat-label" data-i18n="stat_system">自主系统</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="section" id="experience">
+        <div class="section-inner">
+            <div class="section-header">
+                <div class="section-label" data-i18n="section_exp_label">01 / EXPERIENCE</div>
+                <h2 class="section-title" data-i18n="section_exp_title">工作经历</h2>
+                <p class="section-desc" data-i18n="section_exp_desc">从基层岗位到项目管理，积累全方位的地铁运营与监测经验。</p>
+            </div>
+            <div class="experience-grid">
+                <div class="exp-card">
+                    <div class="exp-card-icon">🏢</div>
+                    <h3 data-i18n="exp_card1_title">基层岗位精通</h3>
+                    <p data-i18n="exp_card1_desc">在杭州地铁任职三年期间，轮岗学习并精通各个基层岗位的工作内容，深入理解地铁运营的实际操作流程与关键节点。</p>
+                    <div class="exp-meta">
+                        <span class="exp-meta-item">📍 <span data-i18n="exp_card1_meta1">杭州地铁</span></span>
+                        <span class="exp-meta-item">⏱️ <span data-i18n="exp_card1_meta2">3年+</span></span>
+                    </div>
+                </div>
+                <div class="exp-card">
+                    <div class="exp-card-icon">📊</div>
+                    <h3 data-i18n="exp_card2_title">全市监测项目</h3>
+                    <p data-i18n="exp_card2_desc">负责杭州全市地铁的监测项目，独立完成从数据采集、处理到分析报告的全流程工作，确保地铁运营安全。</p>
+                    <div class="exp-meta">
+                        <span class="exp-meta-item">📍 <span data-i18n="exp_card2_meta1">杭州全市</span></span>
+                        <span class="exp-meta-item">📈 <span data-i18n="exp_card2_meta2">全流程</span></span>
+                    </div>
+                </div>
+                <div class="exp-card">
+                    <div class="exp-card-icon">💻</div>
+                    <h3 data-i18n="exp_card3_title">系统自主开发</h3>
+                    <p data-i18n="exp_card3_desc">基于实际测量数据，独立设计并开发出自动计算沉降与收敛的系统，实现监测数据的智能化处理与实时分析。</p>
+                    <div class="exp-meta">
+                        <span class="exp-meta-item">🔧 <span data-i18n="exp_card3_meta1">独立开发</span></span>
+                        <span class="exp-meta-item">⚡ <span data-i18n="exp_card3_meta2">自动化</span></span>
+                    </div>
+                </div>
+                <div class="exp-card">
+                    <div class="exp-card-icon">🔍</div>
+                    <h3 data-i18n="exp_card4_title">数据分析专长</h3>
+                    <p data-i18n="exp_card4_desc">擅长将复杂的监测数据转化为直观的分析结果，通过数据驱动的方式发现潜在问题，为决策提供可靠依据。</p>
+                    <div class="exp-meta">
+                        <span class="exp-meta-item">📊 <span data-i18n="exp_card4_meta1">数据驱动</span></span>
+                        <span class="exp-meta-item">🎯 <span data-i18n="exp_card4_meta2">精准分析</span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section skills-section" id="skills">
+        <div class="section-inner">
+            <div class="section-header">
+                <div class="section-label" data-i18n="section_skills_label">02 / SKILLS</div>
+                <h2 class="section-title" data-i18n="section_skills_title">专业技能</h2>
+                <p class="section-desc" data-i18n="section_skills_desc">技术能力与业务经验的结合，为地铁监测提供全方位解决方案。</p>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-item">
+                    <div class="skill-icon">📐</div>
+                    <div class="skill-name" data-i18n="skill1_name">测量监测</div>
+                    <div class="skill-level" data-i18n="skill_level_expert">精通</div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon">📊</div>
+                    <div class="skill-name" data-i18n="skill2_name">数据分析</div>
+                    <div class="skill-level" data-i18n="skill_level_expert">精通</div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon">💻</div>
+                    <div class="skill-name" data-i18n="skill3_name">系统开发</div>
+                    <div class="skill-level" data-i18n="skill_level_proficient">熟练</div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon">🚇</div>
+                    <div class="skill-name" data-i18n="skill4_name">地铁运营</div>
+                    <div class="skill-level" data-i18n="skill_level_expert">精通</div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon">📋</div>
+                    <div class="skill-name" data-i18n="skill5_name">项目管理</div>
+                    <div class="skill-level" data-i18n="skill_level_proficient">熟练</div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon">🔧</div>
+                    <div class="skill-name" data-i18n="skill6_name">故障诊断</div>
+                    <div class="skill-level" data-i18n="skill_level_proficient">熟练</div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon">📈</div>
+                    <div class="skill-name" data-i18n="skill7_name">报告编制</div>
+                    <div class="skill-level" data-i18n="skill_level_expert">精通</div>
+                </div>
+                <div class="skill-item">
+                    <div class="skill-icon">🛡️</div>
+                    <div class="skill-name" data-i18n="skill8_name">安全评估</div>
+                    <div class="skill-level" data-i18n="skill_level_proficient">熟练</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Section -->
+    <section class="section" id="project">
+        <div class="section-inner">
+            <div class="section-header">
+                <div class="section-label" data-i18n="section_project_label">03 / PROJECT</div>
+                <h2 class="section-title" data-i18n="section_project_title">代表项目</h2>
+                <p class="section-desc" data-i18n="section_project_desc">沉降与收敛自动计算系统——从需求到落地的完整自主开发案例。</p>
+            </div>
+            <div class="project-showcase">
+                <div class="project-info">
+                    <h3 data-i18n="project_subtitle">自主开发项目</h3>
+                    <h2 data-i18n="project_name">沉降分析系统</h2>
+                    <p data-i18n="project_desc">基于杭州地铁实际监测需求，独立开发的沉降与收敛自动计算系统。系统能够自动处理测量数据，实时计算沉降量和收敛值，并生成可视化分析报告。</p>
+                    <div class="project-features">
+                        <div class="feature-item">
+                            <span class="feature-dot"></span>
+                            <span data-i18n="project_feature1">自动读取测量数据，减少人工录入错误</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-dot"></span>
+                            <span data-i18n="project_feature2">实时计算沉降与收敛，及时发现异常</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-dot"></span>
+                            <span data-i18n="project_feature3">可视化数据展示，直观呈现趋势变化</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-dot"></span>
+                            <span data-i18n="project_feature4">自动生成报告，提升工作效率</span>
+                        </div>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://settlement-analysis.pages.dev/" target="_blank" class="btn btn-primary" data-i18n="btn_online_demo">在线体验 ↗</a>
+                    </div>
+                </div>
+                <div class="project-visual">
+                    <div class="qr-container">
+                        <div class="qr-code" id="qrcode"></div>
+                    </div>
+                    <div class="url-display">
+                        <svg class="url-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                        </svg>
+                        <span class="url-text">settlement-analysis.pages.dev</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Career Timeline -->
+    <section class="section">
+        <div class="section-inner">
+            <div class="section-header">
+                <div class="section-label" data-i18n="section_career_label">04 / CAREER</div>
+                <h2 class="section-title" data-i18n="section_career_title">职业历程</h2>
+                <p class="section-desc" data-i18n="section_career_desc">从基层岗位到项目负责，每一步都扎实前行。</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date" data-i18n="career1_date">2022 - 至今</div>
+                        <div class="timeline-title" data-i18n="career1_title">监测项目负责人</div>
+                        <div class="timeline-company" data-i18n="career1_company">杭州地铁</div>
+                        <div class="timeline-desc" data-i18n="career1_desc">负责全市地铁监测项目的统筹与执行，独立开发沉降与收敛自动计算系统，实现监测数据的智能化处理。</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date" data-i18n="career2_date">2021 - 2022</div>
+                        <div class="timeline-title" data-i18n="career2_title">基层岗位轮岗</div>
+                        <div class="timeline-company" data-i18n="career2_company">杭州地铁</div>
+                        <div class="timeline-desc" data-i18n="career2_desc">在地铁各个基层岗位轮岗学习，深入理解运营流程，积累一线实操经验，为后续监测工作打下坚实基础。</div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date" data-i18n="career3_date">入职初期</div>
+                        <div class="timeline-title" data-i18n="career3_title">加入杭州地铁</div>
+                        <div class="timeline-company" data-i18n="career3_company">杭州地铁</div>
+                        <div class="timeline-desc" data-i18n="career3_desc">怀着对城市轨道交通的热情加入杭州地铁，开启职业生涯，致力于保障地铁运营安全。</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+        <div class="section-inner">
+            <div class="section-label" data-i18n="section_contact_label">05 / CONTACT</div>
+            <h2 class="section-title" data-i18n="section_contact_title">联系我</h2>
+            <p class="section-desc" data-i18n="section_contact_desc">欢迎交流地铁监测、数据分析或系统开发相关话题。</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">📱</div>
+                    <div class="contact-detail">
+                        <div class="contact-label" data-i18n="contact_phone_label">手机 / 微信</div>
+                        <div class="contact-value">13735385276</div>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <div class="contact-detail">
+                        <div class="contact-label" data-i18n="contact_email_label">邮箱</div>
+                        <div class="contact-value">13735385276@163.com</div>
+                        <div class="contact-value">1140948520@qq.com</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p data-i18n="footer_text">© 2025 地铁监测与数据分析专家 · 专业 · 专注 · 创新</p>
+    </footer>
+
+    <script>
+        // 多语言配置
+        const i18n = {
+            zh: {
+                logo: '杨毅 · Yi Yang｜个人网站',
+                nav_about: '简介',
+                nav_experience: '经历',
+                nav_skills: '技能',
+                nav_project: '项目',
+                nav_contact: '联系',
+                hero_tag: '地铁监测 · 数据分析 · 系统开发',
+                hero_title: '地铁监测与<br>数据分析专家',
+                hero_subtitle: '三年杭州地铁一线经验，独立完成全市地铁监测项目，自主开发沉降与收敛自动计算系统。',
+                hero_desc: '从基层岗位到项目管理，从数据采集到系统开发，我深入理解地铁运营的每一个环节。用数据说话，用技术解决问题，是我一贯的工作方式。',
+                btn_view_project: '查看项目 ↓',
+                btn_contact: '联系我',
+                stat_years: '年经验',
+                stat_coverage: '覆盖范围',
+                stat_system: '自主系统',
+                section_exp_label: '01 / EXPERIENCE',
+                section_exp_title: '工作经历',
+                section_exp_desc: '从基层岗位到项目管理，积累全方位的地铁运营与监测经验。',
+                exp_card1_title: '基层岗位精通',
+                exp_card1_desc: '在杭州地铁任职三年期间，轮岗学习并精通各个基层岗位的工作内容，深入理解地铁运营的实际操作流程与关键节点。',
+                exp_card1_meta1: '杭州地铁',
+                exp_card1_meta2: '3年+',
+                exp_card2_title: '全市监测项目',
+                exp_card2_desc: '负责杭州全市地铁的监测项目，独立完成从数据采集、处理到分析报告的全流程工作，确保地铁运营安全。',
+                exp_card2_meta1: '杭州全市',
+                exp_card2_meta2: '全流程',
+                exp_card3_title: '系统自主开发',
+                exp_card3_desc: '基于实际测量数据，独立设计并开发出自动计算沉降与收敛的系统，实现监测数据的智能化处理与实时分析。',
+                exp_card3_meta1: '独立开发',
+                exp_card3_meta2: '自动化',
+                exp_card4_title: '数据分析专长',
+                exp_card4_desc: '擅长将复杂的监测数据转化为直观的分析结果，通过数据驱动的方式发现潜在问题，为决策提供可靠依据。',
+                exp_card4_meta1: '数据驱动',
+                exp_card4_meta2: '精准分析',
+                section_skills_label: '02 / SKILLS',
+                section_skills_title: '专业技能',
+                section_skills_desc: '技术能力与业务经验的结合，为地铁监测提供全方位解决方案。',
+                skill1_name: '测量监测',
+                skill2_name: '数据分析',
+                skill3_name: '系统开发',
+                skill4_name: '地铁运营',
+                skill5_name: '项目管理',
+                skill6_name: '故障诊断',
+                skill7_name: '报告编制',
+                skill8_name: '安全评估',
+                skill_level_expert: '精通',
+                skill_level_proficient: '熟练',
+                section_project_label: '03 / PROJECT',
+                section_project_title: '代表项目',
+                section_project_desc: '沉降与收敛自动计算系统——从需求到落地的完整自主开发案例。',
+                project_subtitle: '自主开发项目',
+                project_name: '沉降分析系统',
+                project_desc: '基于杭州地铁实际监测需求，独立开发的沉降与收敛自动计算系统。系统能够自动处理测量数据，实时计算沉降量和收敛值，并生成可视化分析报告。',
+                project_feature1: '自动读取测量数据，减少人工录入错误',
+                project_feature2: '实时计算沉降与收敛，及时发现异常',
+                project_feature3: '可视化数据展示，直观呈现趋势变化',
+                project_feature4: '自动生成报告，提升工作效率',
+                btn_online_demo: '在线体验 ↗',
+                section_career_label: '04 / CAREER',
+                section_career_title: '职业历程',
+                section_career_desc: '从基层岗位到项目负责，每一步都扎实前行。',
+                career1_date: '2022 - 至今',
+                career1_title: '监测项目负责人',
+                career1_company: '杭州地铁',
+                career1_desc: '负责全市地铁监测项目的统筹与执行，独立开发沉降与收敛自动计算系统，实现监测数据的智能化处理。',
+                career2_date: '2021 - 2022',
+                career2_title: '基层岗位轮岗',
+                career2_company: '杭州地铁',
+                career2_desc: '在地铁各个基层岗位轮岗学习，深入理解运营流程，积累一线实操经验，为后续监测工作打下坚实基础。',
+                career3_date: '入职初期',
+                career3_title: '加入杭州地铁',
+                career3_company: '杭州地铁',
+                career3_desc: '怀着对城市轨道交通的热情加入杭州地铁，开启职业生涯，致力于保障地铁运营安全。',
+                section_contact_label: '05 / CONTACT',
+                section_contact_title: '联系我',
+                section_contact_desc: '欢迎交流地铁监测、数据分析或系统开发相关话题。',
+                contact_phone_label: '手机 / 微信',
+                contact_email_label: '邮箱',
+                footer_text: '© 2025 地铁监测与数据分析专家 · 专业 · 专注 · 创新',
+                theme_light: '白',
+                theme_dark: '黑'
+            },
+            en: {
+                logo: 'Yi Yang · 杨毅｜Personal Website',
+                nav_about: 'About',
+                nav_experience: 'Experience',
+                nav_skills: 'Skills',
+                nav_project: 'Project',
+                nav_contact: 'Contact',
+                hero_tag: 'Metro Monitoring · Data Analysis · System Dev',
+                hero_title: 'Metro Monitoring &<br>Data Analysis Expert',
+                hero_subtitle: '3+ years at Hangzhou Metro, led city-wide monitoring projects, independently developed settlement & convergence calculation system.',
+                hero_desc: 'From frontline positions to project management, from data collection to system development, I deeply understand every aspect of metro operations. Data-driven problem solving is my approach.',
+                btn_view_project: 'View Project ↓',
+                btn_contact: 'Contact Me',
+                stat_years: 'Years Exp',
+                stat_coverage: 'Coverage',
+                stat_system: 'System',
+                section_exp_label: '01 / EXPERIENCE',
+                section_exp_title: 'Work Experience',
+                section_exp_desc: 'From frontline positions to project management, comprehensive experience in metro operations and monitoring.',
+                exp_card1_title: 'Frontline Expertise',
+                exp_card1_desc: 'During 3+ years at Hangzhou Metro, rotated through various frontline positions, gaining deep understanding of operational workflows and key processes.',
+                exp_card1_meta1: 'Hangzhou Metro',
+                exp_card1_meta2: '3+ Years',
+                exp_card2_title: 'City-wide Monitoring',
+                exp_card2_desc: 'Led Hangzhou city-wide metro monitoring projects, independently handling full workflow from data collection to analysis reporting, ensuring operational safety.',
+                exp_card2_meta1: 'City-wide',
+                exp_card2_meta2: 'Full Process',
+                exp_card3_title: 'System Development',
+                exp_card3_desc: 'Based on actual measurement data, independently designed and developed automatic settlement and convergence calculation system, enabling intelligent data processing.',
+                exp_card3_meta1: 'Independent Dev',
+                exp_card3_meta2: 'Automation',
+                exp_card4_title: 'Data Analysis',
+                exp_card4_desc: 'Expert at transforming complex monitoring data into intuitive analysis results, discovering potential issues through data-driven approaches.',
+                exp_card4_meta1: 'Data-driven',
+                exp_card4_meta2: 'Precise Analysis',
+                section_skills_label: '02 / SKILLS',
+                section_skills_title: 'Professional Skills',
+                section_skills_desc: 'Combining technical capabilities with business experience for comprehensive metro monitoring solutions.',
+                skill1_name: 'Monitoring',
+                skill2_name: 'Data Analysis',
+                skill3_name: 'System Dev',
+                skill4_name: 'Metro Ops',
+                skill5_name: 'Project Mgmt',
+                skill6_name: 'Diagnostics',
+                skill7_name: 'Reporting',
+                skill8_name: 'Safety Assess',
+                skill_level_expert: 'Expert',
+                skill_level_proficient: 'Proficient',
+                section_project_label: '03 / PROJECT',
+                section_project_title: 'Featured Project',
+                section_project_desc: 'Settlement & Convergence Auto-Calculation System — complete independent development from requirements to deployment.',
+                project_subtitle: 'Independent Development',
+                project_name: 'Settlement Analysis System',
+                project_desc: 'Independently developed settlement and convergence auto-calculation system based on Hangzhou Metro monitoring needs. Automatically processes measurement data, calculates settlement and convergence values in real-time, and generates visual analysis reports.',
+                project_feature1: 'Auto-read measurement data, reduce manual entry errors',
+                project_feature2: 'Real-time settlement & convergence calculation',
+                project_feature3: 'Visual data presentation, intuitive trend display',
+                project_feature4: 'Auto-generate reports, improve efficiency',
+                btn_online_demo: 'Online Demo ↗',
+                section_career_label: '04 / CAREER',
+                section_career_title: 'Career Path',
+                section_career_desc: 'From frontline positions to project leadership, every step is solid progress.',
+                career1_date: '2022 - Present',
+                career1_title: 'Monitoring Project Lead',
+                career1_company: 'Hangzhou Metro',
+                career1_desc: 'Responsible for city-wide metro monitoring project coordination and execution, independently developed settlement & convergence calculation system.',
+                career2_date: '2021 - 2022',
+                career2_title: 'Frontline Rotation',
+                career2_company: 'Hangzhou Metro',
+                career2_desc: 'Rotated through various frontline positions, gaining deep understanding of operational workflows and hands-on experience.',
+                career3_date: 'Early Career',
+                career3_title: 'Joined Hangzhou Metro',
+                career3_company: 'Hangzhou Metro',
+                career3_desc: 'Joined Hangzhou Metro with passion for urban rail transit, dedicated to ensuring safe metro operations.',
+                section_contact_label: '05 / CONTACT',
+                section_contact_title: 'Contact Me',
+                section_contact_desc: 'Welcome to discuss metro monitoring, data analysis, or system development.',
+                contact_phone_label: 'Mobile / WeChat',
+                contact_email_label: 'Email',
+                footer_text: '© 2025 Metro Monitoring & Data Analysis Expert · Professional · Focused · Innovative',
+                theme_light: 'Light',
+                theme_dark: 'Dark'
+            }
+        };
+
+        let currentLang = 'zh';
+        let currentTheme = 'light';
+
+        // 更新页面文本
+        function updateLanguage() {
+            const texts = i18n[currentLang];
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (texts[key]) {
+                    el.innerHTML = texts[key];
+                }
+            });
+            document.getElementById('langToggle').querySelector('span').textContent = currentLang === 'zh' ? 'EN' : '中';
+        }
+
+        // 切换语言
+        document.getElementById('langToggle').addEventListener('click', () => {
+            currentLang = currentLang === 'zh' ? 'en' : 'zh';
+            updateLanguage();
+        });
+
+        // 切换主题
+        document.getElementById('themeToggle').addEventListener('click', () => {
+            currentTheme = currentTheme === 'light' ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            document.getElementById('themeIcon').textContent = currentTheme === 'light' ? '◐' : '◑';
+            document.getElementById('themeText').textContent = i18n[currentLang][currentTheme === 'light' ? 'theme_light' : 'theme_dark'];
+            
+            // 重新生成二维码以适配主题
+            const qrcodeDiv = document.getElementById("qrcode");
+            qrcodeDiv.innerHTML = '';
+            new QRCode(qrcodeDiv, {
+                text: "https://settlement-analysis.pages.dev/",
+                width: 200,
+                height: 200,
+                colorDark: currentTheme === 'light' ? "#000000" : "#ffffff",
+                colorLight: currentTheme === 'light' ? "#ffffff" : "#151520",
+                correctLevel: QRCode.CorrectLevel.H
+            });
+        });
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 生成二维码
+            new QRCode(document.getElementById("qrcode"), {
+                text: "https://settlement-analysis.pages.dev/",
+                width: 200,
+                height: 200,
+                colorDark: "#000000",
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.H
+            });
+        });
+    </script>
+</body>
+</html>
